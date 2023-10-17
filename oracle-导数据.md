@@ -15,3 +15,8 @@ IMP-00000: 未成功终止导入
 2.数据命令：sqlplus / as sysdba
 3.给用户权限：grant dba to datamap;
 
+导出表结构：
+EXP datamap/Yss#123@192.168.104.123:1521/orcl FILE=D:\ORACLE_TABLE_INFO.dmp OWNER=datamap GRANTS=N INDEXES=N ROWS=N CONSISTENT=Y STATISTICS=NONE
+
+
+
