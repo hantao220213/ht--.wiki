@@ -18,5 +18,28 @@ IMP-00000: 未成功终止导入
 导出表结构：
 EXP datamap/Yss#123@192.168.104.123:1521/orcl FILE=D:\ORACLE_TABLE_INFO.dmp OWNER=datamap GRANTS=N INDEXES=N ROWS=N CONSISTENT=Y STATISTICS=NONE
 
+# 创建实例：
+1.登录oracle 服务器，su - oracle 切换到oracle用户
+2.sqlplus /as sysdba dba 用户身份连接数据库（确保完全时dba用户可以connect SYS as SYSDBA; 然后数据密码）
+3.查询所有表空间文件路径信息：select name from v$datafile;
+4.创建表空间：
+create tablespace clearshare_index logging datafile '/home/oracle/database/oracle/oradata/orcl/clearshare_index01.dbf' size 100M autoextend on next 1M maxsize unlimited extent management local;
+create tablespace clearshare_data logging datafile '/home/oracle/database/oracle/oradata/orcl/clearshare_data01.dbf' size 100M autoextend on next 1M maxsize unlimited extent management local;
+5.创建用户：
+create user clearshare identified by oracle default tablespace clearshare_data temporary tablespace TEMP profile DEFAULT;
+6.授权：
+grant connect,resource to  clearshare;
+grant unlimited tablespace to  clearshare;
+grant restricted session to  clearshare;
+grant exp_full_database to clearshare;
+grant imp_full_database to clearshare;
+ALTER USER clearshareQUOTA UNLIMITED ON clearshare_data ;
+7.删除用户：
+删除用户：drop user clearshare 级联删除 drop user clearshare cascade;
+8.删除表空间：
+DROP TABLESPACE clearshare_data INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE clearshare_index INCLUDING CONTENTS AND DATAFILES;
+
+
 
 
